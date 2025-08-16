@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CompanyController;
+use App\Http\Controllers\Api\UserCompanyController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -30,11 +32,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout-all', [AuthController::class, 'logoutAll']);
     });
 
-    // 企業管理 API（今後実装）
+    // 企業管理 API
     Route::apiResource('companies', CompanyController::class);
+    Route::get('companies-industries', [CompanyController::class, 'industries']);
+    Route::get('companies-employee-counts', [CompanyController::class, 'employeeCounts']);
     
-    // ユーザー企業管理 API（今後実装）
+    // ユーザー企業管理 API
     Route::apiResource('user-companies', UserCompanyController::class);
+    Route::get('user-companies-stats', [UserCompanyController::class, 'stats']);
     
     // イベント・スケジュール API（今後実装）
     Route::apiResource('events', EventController::class);
